@@ -82,8 +82,9 @@ Work in a project folder (a Git repository, or a folder that contains `package.j
 What happens on its own, after the user-level install:
 
 1. At the end of the first turn (Stop), or on SessionEnd or PreCompact, AegisTPD creates `HANDOFF.md` in that project if it is missing, and keeps the generated `AUTO` block current.
-2. When a session starts or resumes at or above 145,000 tokens (an absolute count, not a percentage of the model window), AegisTPD writes `HANDOFF.md` immediately and returns a visible warning to finish the step and start a new session. It never blocks the session and never changes your Claude settings.
-3. The same 145,000-token warning on each prompt (UserPromptSubmit) is installed with the per-project ACR layer (`aegis init --only acr` inside the project). User-level continuity alone covers SessionStart, Stop, PreCompact and SessionEnd.
+2. When a session starts or resumes, or when you send a prompt, at or above 145,000 tokens (an absolute count, not a percentage of the model window), AegisTPD writes `HANDOFF.md` immediately and returns a visible warning to finish the step and start a new session. It never blocks the session and never changes your Claude settings. The mid-session (UserPromptSubmit) hook is part of the user-level continuity install. If a project also has ACR's UserPromptSubmit hook, you still get only one warning (and one copy of any cue text) for that prompt.
+
+This mid-session warning from the user-level continuity install applies from v3.0.0. If you are on 3.0.0-rc.3, you get it only with per-project ACR (`aegis init --only acr` inside the project) or a manual UserPromptSubmit hook.
 
 Check a project (run inside the project folder):
 
